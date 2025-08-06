@@ -4,15 +4,16 @@ from .models import Project, Task
 # Create your views here.
 
 def index(request):
-    return HttpResponse("<h1>Hello, world!</h1>")
+    title = "Welcome to MyApp"
+    return render(request, 'index.html', {'title': title})
 
 def home(request, name):
     return HttpResponse(f"<h1>Hello, {name}!</h1>")
 
 def projects(request):
-    projects = list(Project.objects.values())
-    return JsonResponse(projects, safe=False)
+    projects = Project.objects.values()
+    return render(request, 'projects.html', {'projects': projects})
 
 def tasks(request,id):
-    task = Task.objects.get(id=id)
-    return HttpResponse(f"<h1>Task: {task.title}</h1><p>{task.description}</p>")
+    tasks = Task.objects.all()
+    return render(request, 'tasks.html', {'tasks': tasks})
